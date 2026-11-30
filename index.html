@@ -774,6 +774,88 @@ body{
   .pl-fcol{align-items:flex-start!important;width:auto}
   .pl-fbottom{text-align:left!important}
 }
+
+/* ===== v4: COLOURFUL BACKGROUND (violet - pink - saffron - cyan) ===== */
+:root{--glass-line:rgba(255,255,255,.18);--glass-fill:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06))}
+body{
+  background-color:#2A1466!important;
+  background-image:
+    radial-gradient(820px 560px at 0% 0%, rgba(255,166,43,.55), transparent 62%),
+    radial-gradient(900px 640px at 100% 0%, rgba(236,72,153,.45), transparent 62%),
+    radial-gradient(980px 700px at 100% 100%, rgba(34,211,238,.38), transparent 62%),
+    radial-gradient(760px 560px at 0% 100%, rgba(139,92,246,.45), transparent 62%),
+    linear-gradient(135deg,#1B1450 0%,#3B1A78 48%,#7A1D6B 100%)!important;
+  background-size:auto!important;
+  background-position:0 0!important;
+  background-attachment:fixed!important;
+}
+.auth{
+  background-color:#2A1466!important;
+  background-image:
+    radial-gradient(820px 560px at 0% 0%, rgba(255,166,43,.55), transparent 62%),
+    radial-gradient(900px 640px at 100% 0%, rgba(236,72,153,.45), transparent 62%),
+    radial-gradient(980px 700px at 100% 100%, rgba(34,211,238,.38), transparent 62%),
+    linear-gradient(135deg,#1B1450 0%,#3B1A78 48%,#7A1D6B 100%)!important;
+  background-size:auto!important;background-position:0 0!important;
+}
+body::before{display:none!important}
+.header,.pl-nav{background:rgba(32,18,92,.72)!important;border-bottom:1px solid rgba(255,255,255,.16)!important}
+.status-pill{background:rgba(255,255,255,.12)}
+.pl-footer{background:rgba(20,10,60,.40)!important}
+.pl-mail{background:rgba(255,255,255,.10)!important}
+.pl-cta-band{background:linear-gradient(135deg,rgba(255,166,43,.38),rgba(236,72,153,.34) 55%,rgba(34,211,238,.26))!important}
+.field input{background:rgba(15,8,45,.40)!important}
+.customer-card,.pl-mock,.feat,.pl-step-grid>div,.sheet-card,.auth-card{
+  background:linear-gradient(180deg,rgba(58,34,128,.88),rgba(36,20,98,.92))!important;
+  border-color:var(--glass-line)!important}
+.pl-mrow{background:rgba(255,255,255,.10)!important}
+.ledger-list>.empty{background:rgba(15,8,45,.25)}
+
+.header{gap:10px}
+.header-brand{margin-right:auto}
+.shop-bar{background:linear-gradient(120deg,#E8630A,#C2306B)!important}
+
+.cmd-panel{display:contents}
+.ledger-list>.empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 20px;text-align:center;
+  color:var(--text-secondary);font-size:15px;line-height:1.6;border:1.5px dashed rgba(255,255,255,.22);border-radius:22px;background:rgba(0,0,0,.12)}
+.ledger-list>.empty::before{content:"📒";font-size:44px;line-height:1}
+.ledger-list>.empty .btn-main{margin-top:6px;padding:12px 26px}
+.section-header .btn-mini{order:3;margin-left:auto}
+.section-header .section-title{order:1}
+.section-header .section-badge{order:2}
+.section-header{justify-content:flex-start;gap:12px}
+
+@media(min-width:768px){
+  /* landing nav: floating rounded bar aligned with the content */
+  .pl-nav{margin:18px 0 0!important;padding:12px 20px!important;top:14px;border-radius:20px;
+    border:1px solid var(--glass-line)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+  /* app: summary strip */
+  .shop-bar{width:min(1360px,calc(100% - 80px));margin:22px auto 0!important;border-radius:22px;padding:20px 30px!important;
+    background:linear-gradient(120deg,rgba(255,166,43,.40),rgba(236,72,153,.34))!important;
+    border:1px solid var(--glass-line);backdrop-filter:blur(10px);box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+  .shop-name{font-size:18px}
+  .shop-meta{font-size:13px}
+  .shop-total-label{font-size:12px}
+  .shop-total-amount{font-size:32px}
+  /* panels */
+  .main-content{width:min(760px,calc(100% - 48px))!important;max-width:none!important;margin:0 auto!important;padding:22px 0 56px!important;gap:22px}
+  .cmd-panel{display:flex;flex-direction:column;gap:20px;padding:26px;border-radius:28px;
+    background:var(--glass-fill);border:1px solid var(--glass-line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -32px rgba(0,0,0,.65)}
+  .main-content>section[aria-label="Customer ledger"]{padding:26px;border-radius:28px;min-height:360px;
+    background:var(--glass-fill);border:1px solid var(--glass-line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -32px rgba(0,0,0,.65)}
+  .section-title{font-size:18px}
+}
+@media(min-width:1024px){
+  .header{padding:16px max(40px,calc((100% - 1360px)/2))!important}
+  .main-content{width:min(1360px,calc(100% - 80px))!important;display:grid!important;
+    grid-template-columns:minmax(360px,420px) minmax(0,1fr);gap:24px;align-items:start}
+  .main-content>.cmd-panel{grid-column:1!important;grid-row:1!important;position:sticky;top:96px}
+  .main-content>section[aria-label="Customer ledger"]{grid-column:2!important;grid-row:1!important;min-height:calc(100vh - 260px)}
+  .ledger-list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))!important}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -882,6 +964,7 @@ body{
   <!-- MAIN -->
   <main class="main-content">
 
+    <div class="cmd-panel">
     <div class="voice-notice" id="voice-notice">
       ⚠️ Voice recognition unavailable. Use text input below or tap sample commands.
     </div>
@@ -926,6 +1009,8 @@ body{
       <div class="chips-title" id="chips-title">📱 Quick Commands</div>
       <div class="chips-grid" id="chips-grid"></div>
     </section>
+
+    </div><!-- /cmd-panel -->
 
     <!-- LEDGER -->
     <section aria-label="Customer ledger">

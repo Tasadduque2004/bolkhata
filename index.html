@@ -2067,6 +2067,7 @@ async function doAuth(mode){
 async function startSession(user){
   UID=user.uid; STORE=null;
   const em=(user.email||'').toLowerCase();
+  if(isAdminEm(em)){ UID=user.uid; return openAdmin(); }
   let snap; try{ snap=await db.doc('users/'+UID).get(); }catch(e){
     try{ const lc=JSON.parse(localStorage.getItem(LS+UID)||'null'); if(lc&&lc.profile&&Array.isArray(lc.customers)){ STORE=lc; syncErr=true; syncMsg=e.code||'offline'; return enter(); } }catch(x){}
     UID=null; showAuth('login'); $('a-err').textContent='Could not load your khata ('+(e.message||'network problem')+'). Check internet and Firestore setup (SETUP.md), then try again.'; return;
@@ -2099,11 +2100,26 @@ function enter(){
   $('shop-name-el').textContent=P.shop; $('shop-city-el').textContent=P.city||'';
   renderLedger(); updateTotalDue(); listen(); setTimeout(dailySnap,3000); adminBtn();
 }
+function isAdminEm(em){ return ADMIN_EMAILS.map(e=>e.toLowerCase()).includes((em||'').toLowerCase()); }
+function openAdmin(){
+  let ov=document.getElementById('adm-ov');
+  if(!ov){ ov=document.createElement('div'); ov.id='adm-ov'; ov.style.cssText='position:fixed;inset:0;z-index:100;background:#0D1117;display:none'; ov.innerHTML='<iframe id="adm-fr" style="width:100%;height:100%;border:0" src="admin.html?embed=1"></iframe>'; document.body.appendChild(ov); }
+  ov.style.display='block'; $('landing').style.display='none'; $('auth').style.display='none'; $('app').style.display='none';
+}
+function closeAdmin(){
+  const ov=document.getElementById('adm-ov'); if(ov) ov.style.display='none';
+  if(STORE) $('app').style.display='flex'; else $('landing').style.display='block';
+}
+window.addEventListener('message',async e=>{
+  if(e.origin!==location.origin) return;
+  if(e.data==='adm-close') closeAdmin();
+  if(e.data==='adm-logout'){ const ov=document.getElementById('adm-ov'); if(ov) ov.remove(); try{ await auth.signOut(); }catch(x){} UID=null; STORE=null; customers=[]; $('app').style.display='none'; $('landing').style.display='block'; window.scrollTo(0,0); }
+});
 function adminBtn(){
   const old=document.getElementById('admin-fab'); if(old) old.remove();
   const em=((auth&&auth.currentUser&&auth.currentUser.email)||'').toLowerCase();
   if(!em||!ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(em)) return;
-  const a=document.createElement('a'); a.id='admin-fab'; a.href='admin.html'; a.textContent='🛡 Admin Panel';
+  const a=document.createElement('a'); a.id='admin-fab'; a.href='#'; a.onclick=e=>{e.preventDefault();openAdmin();}; a.textContent='🛡 Admin Panel';
   a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:50;background:linear-gradient(135deg,#E8630A,#FF8C3A);color:#fff;padding:10px 16px;border-radius:99px;font:600 13px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 20px rgba(232,99,10,.5)';
   document.body.appendChild(a);
 }

@@ -2,7 +2,7 @@
 
 Kirana aur chhoti dukaanon ke liye ek simple digital khata. Udhaar bolkar ya likhkar darj karein, WhatsApp par reminder bhejein, aur apna khata kisi bhi phone par kholein.
 
-🔗 **Live app:** https://bolkhata.netlify.app
+🔗 **Live app:** https://bolkahata.netlify.app/
 
 ## Features
 

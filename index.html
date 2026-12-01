@@ -1985,6 +1985,7 @@ function setLang(l){
 // 1) Paste your Firebase web-app config here (see SETUP.md)
 const FB_CFG={apiKey:'AIzaSyBCURIlv2W35iH5E8-rXNcVh32UMng9Mds',authDomain:'bolkhata-d9d5f.firebaseapp.com',projectId:'bolkhata-d9d5f',appId:'1:176549738511:web:4ffe247a8443cb57940b7a'};
 // ───────────────────────────────────────────────
+const ADMIN_EMAILS=['bolkhata2026@gmail.com']; // admin email yahan likho (admin.html mein bhi same)
 const LS='bk4:'; let fb=null,auth=null,db=null,STORE=null,UID=null,lastT=0,syncErr=false,lastSync=null,saveT,unsub=null,syncMsg='';
 try{ if(!FB_CFG.apiKey.startsWith('YOUR_')){ fb=firebase.initializeApp(FB_CFG); auth=firebase.auth(); db=firebase.firestore(); db.enablePersistence({synchronizeTabs:true}).catch(()=>{}); } }catch(e){ fb=null; }
 function authBase(){ return location.origin+location.pathname; }
@@ -2096,7 +2097,15 @@ function enter(){
   P=STORE.profile; customers=STORE.customers;
   $('landing').style.display='none'; $('auth').style.display='none'; $('app').style.display='flex'; window.scrollTo(0,0);
   $('shop-name-el').textContent=P.shop; $('shop-city-el').textContent=P.city||'';
-  renderLedger(); updateTotalDue(); listen(); setTimeout(dailySnap,3000);
+  renderLedger(); updateTotalDue(); listen(); setTimeout(dailySnap,3000); adminBtn();
+}
+function adminBtn(){
+  const old=document.getElementById('admin-fab'); if(old) old.remove();
+  const em=((auth&&auth.currentUser&&auth.currentUser.email)||'').toLowerCase();
+  if(!em||!ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(em)) return;
+  const a=document.createElement('a'); a.id='admin-fab'; a.href='admin.html'; a.textContent='🛡 Admin Panel';
+  a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:50;background:linear-gradient(135deg,#E8630A,#FF8C3A);color:#fff;padding:10px 16px;border-radius:99px;font:600 13px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 20px rgba(232,99,10,.5)';
+  document.body.appendChild(a);
 }
 // Live sync: another phone's changes appear here automatically
 function listen(){

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>
+<title>BolKhata Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--p:#E8630A;--pl:#FF8C3A;--g:#22C55E;--r:#EF4444;--bg:#0D1117;--c:#161B22;--e:#1E2530;--t:#F0F4F8;--s:#94A3B8;--b:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}input{font:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--p),var(--pl));-webkit-background-clip:text;color:transparent}.tag{font-size:11px;background:var(--e);padding:3px 9px;border-radius:99px;color:var(--s)}
+.sp{flex:1}.btn{background:var(--e);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid var(--b)}.btn.pr{background:linear-gradient(135deg,var(--p),var(--pl));border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.card{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:24px}
+.login .card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}.login input{background:var(--e);border:1px solid var(--b);color:var(--t);padding:12px;border-radius:10px;width:100%}
+.err{color:var(--r);font-size:13px;min-height:16px}.sub{color:var(--s);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:16px;position:relative;overflow:hidden}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--p)}
+.stat .n{font-size:26px;font-weight:800;margin-top:4px}.stat .l{font-size:12px;color:var(--s);text-transform:uppercase;letter-spacing:.6px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+h3{font-size:15px;margin-bottom:12px}.bar{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px}.bar i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--pl))}.bar span:first-child{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.tools input{flex:1;min-width:160px;background:var(--e);border:1px solid var(--b);color:var(--t);padding:10px 12px;border-radius:10px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--b);white-space:nowrap}th{color:var(--s);font-weight:600;cursor:pointer;user-select:none}tr.row:hover{background:var(--e);cursor:pointer}
+.due{color:var(--pl);font-weight:700}.ok{color:var(--g)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modal .card{width:100%;max-width:760px;max-height:85vh;overflow:auto}
+.cr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b);font-size:14px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.fl label{font-size:11px;color:var(--s)}
+.in{background:var(--e);border:1px solid var(--b);color:var(--t);padding:8px 10px;border-radius:8px;width:100%;font-size:13px}
+.cb{background:var(--e);border-radius:12px;padding:10px;margin:8px 0}.ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ch .in{flex:1;min-width:110px}
+.tx{display:grid;grid-template-columns:90px 90px 1fr 130px 34px;gap:6px;margin-top:6px}@media(max-width:600px){.tx{grid-template-columns:1fr 1fr}}
+.btn.dg{background:rgba(239,68,68,.15);color:#fca5a5}.btn.sm{padding:6px 10px;font-size:12px}.sv{position:sticky;bottom:-24px;background:var(--c);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+</style></head><body>
+<div class="login" id="login"><div class="card"><div class="logo" style="font-size:26px">BolKhata Admin</div><div class="sub">Sirf admin account se login karein.</div>
+<button class="btn pr" onclick="gLogin()">Continue with Google</button><input id="em" type="email" placeholder="Admin email"/><input id="pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')eLogin()"/>
+<button class="btn" onclick="eLogin()">Log in</button><div class="err" id="err"></div></div></div>
+
+<div id="dash" style="display:none">
+<div class="top"><span class="logo">BolKhata</span><span class="tag">ADMIN</span><span class="sp"></span><span class="sub" id="who"></span><button class="btn" onclick="load()">⟳ Refresh</button><button class="btn" onclick="location.href='index.html'">← App</button><button class="btn" onclick="auth.signOut()">Log out</button></div>
+<div class="wrap">
+<div class="stats" id="stats"></div>
+<div class="grid"><div class="card"><h3>🏪 Sab Dukaan (Shops)</h3>
+<div class="tools"><input id="q" placeholder="Shop, owner ya city search karo…" oninput="draw()"/><button class="btn" onclick="csv()">⬇ CSV</button></div>
+<div class="tw"><table><thead><tr><th onclick="srt('shop')">Shop</th><th onclick="srt('city')">City</th><th onclick="srt('phone')">Phone</th><th onclick="srt('cust')">Cust.</th><th onclick="srt('credit')">Udhaar</th><th onclick="srt('paid')">Mila</th><th onclick="srt('due')">Baaki</th><th onclick="srt('last')">Last entry</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="card"><h3>🔥 Sabse zyada baaki (Top shops)</h3><div id="top"></div></div></div>
+</div></div>
+
+<div class="modal" id="md" onclick="if(event.target===this)this.classList.remove('show')"><div class="card" id="mc"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ▼▼ Yahan apna admin email likho (index.html wale ADMIN_EMAILS jaisa hi) ▼▼
+const ADMIN_EMAILS=['bolkhata2026@gmail.com'];
+const FB_CFG={apiKey:'AIzaSyBCURIlv2W35iH5E8-rXNcVh32UMng9Mds',authDomain:'bolkhata-d9d5f.firebaseapp.com',projectId:'bolkhata-d9d5f',appId:'1:176549738511:web:4ffe247a8443cb57940b7a'};
+firebase.initializeApp(FB_CFG);const auth=firebase.auth(),db=firebase.firestore();
+const $=i=>document.getElementById(i),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],sk='due',sd=-1;
+const isAdmin=u=>u&&u.email&&ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(u.email.toLowerCase());
+auth.onAuthStateChanged(u=>{
+  if(!u){$('login').style.display='flex';$('dash').style.display='none';return}
+  if(!isAdmin(u)){$('err').textContent='Access denied: yeh account admin nahi hai ('+u.email+').';auth.signOut();return}
+  $('login').style.display='none';$('dash').style.display='block';$('who').textContent=u.email;load();
+});
+async function gLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('err').textContent=e.message}}
+async function eLogin(){try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}catch(e){$('err').textContent='Wrong email ya password.'}}
+async function load(){
+  $('tb').innerHTML='<tr><td colspan="8" class="sub">Loading…</td></tr>';
+  try{
+    const qs=await db.collection('users').get();rows=[];
+    qs.forEach(d=>{const v=d.data();let s;try{s=JSON.parse(v.json)}catch(e){return}if(!s||!s.profile)return;rows.push(mk(d.id,s,v.updated))});
+    stats();draw();
+  }catch(e){$('tb').innerHTML='<tr><td colspan="8" style="color:var(--r);white-space:normal">Data load nahi hua: '+esc(e.message)+'<br>Firestore rules mein admin ka access dena hoga (rule paste karein).</td></tr>'}
+}
+function mk(id,s,upd){
+  s.customers=(s.customers||[]).filter(Boolean);const P=s.profile;let credit=0,paid=0,tx=0,last=0;
+  s.customers.forEach(c=>(c.transactions||[]).forEach(x=>{tx++;const a=+x.amount||0;x.type==='credit'?credit+=a:paid+=a;if(x.date>last)last=x.date}));
+  return{id,store:s,shop:P.shop||'—',owner:P.owner||'',city:P.city||'',phone:P.phone||'',cust:s.customers.length,credit,paid,due:s.customers.reduce((a,c)=>a+bal(c),0),tx,last:last||upd||0,upd:upd||0};
+}
+function bal(c){return Math.max(0,(c.transactions||[]).reduce((a,x)=>a+(x.type==='credit'?+x.amount||0:-(+x.amount||0)),0))}
+function stats(){
+  const S=(l,n)=>`<div class="stat"><div class="l">${l}</div><div class="n">${n}</div></div>`;
+  const sm=k=>rows.reduce((a,r)=>a+r[k],0),wk=rows.filter(r=>Date.now()-r.last<7*864e5).length;
+  $('stats').innerHTML=S('Total Shops',rows.length)+S('Total Customers',sm('cust'))+S('Total Udhaar diya',inr(sm('credit')))+S('Wapas mila',inr(sm('paid')))+S('Total Baaki',inr(sm('due')))+S('Entries',sm('tx'))+S('Active (7 din)',wk);
+  const t=[...rows].sort((a,b)=>b.due-a.due).slice(0,6),m=Math.max(1,...t.map(r=>r.due));
+  $('top').innerHTML=t.map(r=>`<div class="bar"><span>${esc(r.shop)}</span><i style="width:${Math.max(4,r.due/m*100)}px;max-width:100px"></i><span class="due">${inr(r.due)}</span></div>`).join('')||'<div class="sub">Koi data nahi</div>';
+}
+function srt(k){sd=sk===k?-sd:-1;sk=k;draw()}
+const dt=t=>t?new Date(t).toLocaleDateString('en-IN'):'—';
+function draw(){
+  const q=$('q').value.toLowerCase(),l=rows.filter(r=>(r.shop+r.owner+r.city+r.phone).toLowerCase().includes(q));
+  l.sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*-sd);
+  $('tb').innerHTML=l.map(r=>`<tr class="row" onclick="det('${r.id}')"><td><b>${esc(r.shop)}</b><div class="sub">${esc(r.owner)}</div></td><td>${esc(r.city)}</td><td>${esc(r.phone)}</td><td>${r.cust}</td><td>${inr(r.credit)}</td><td class="ok">${inr(r.paid)}</td><td class="${r.due?'due':'ok'}">${inr(r.due)}</td><td class="sub">${dt(r.last)}</td></tr>`).join('')||'<tr><td colspan="8" class="sub">Koi shop nahi mili</td></tr>';
+}
+// ── ADMIN EDIT ──
+let W=null,WID=null,OP={};
+function det(id){const r=rows.find(x=>x.id===id);if(!r)return;WID=id;W=JSON.parse(JSON.stringify(r.store));OP={};rd();$('md').classList.add('show')}
+function rd(){
+  const P=W.profile,r=rows.find(x=>x.id===WID),F=(k,l)=>`<div><label>${l}</label><input class="in" value="${esc(P[k])}" oninput="W.profile.${k}=this.value"/></div>`;
+  $('mc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3>🏪 ${esc(P.shop)}</h3><button class="btn sm" onclick="$('md').classList.remove('show')">✕</button></div>
+  <div class="sub" style="word-break:break-all">User ID: ${WID} · Last update: ${dt(r.upd)} · Entries: ${r.tx}</div>
+  <div class="fl">${F('shop','Shop name')}${F('owner','Owner')}${F('city','City')}${F('phone','Phone')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b>👥 Customers (${W.customers.length})</b><button class="btn sm" onclick="ac()">+ Customer</button></div>`+
+  W.customers.map((c,i)=>{c.transactions=c.transactions||[];const o=OP[i];return `<div class="cb"><div class="ch"><input class="in" value="${esc(c.name)}" oninput="W.customers[${i}].name=this.value" placeholder="Name"/><input class="in" value="${esc(c.phone||'')}" oninput="W.customers[${i}].phone=this.value" placeholder="Phone"/><b class="${bal(c)?'due':'ok'}">${inr(bal(c))}</b><button class="btn sm" onclick="OP[${i}]=!OP[${i}];rd()">${o?'▲':'▼'} ${c.transactions.length} entries</button><button class="btn sm dg" onclick="dc(${i})">🗑</button></div>`+
+  (o?c.transactions.map((t,j)=>`<div class="tx"><select class="in" onchange="W.customers[${i}].transactions[${j}].type=this.value;rd()"><option value="credit"${t.type==='credit'?' selected':''}>Udhaar</option><option value="payment"${t.type!=='credit'?' selected':''}>Payment</option></select><input class="in" type="number" value="${+t.amount||0}" oninput="W.customers[${i}].transactions[${j}].amount=+this.value||0"/><input class="in" value="${esc(t.items||'')}" placeholder="Items / note" oninput="W.customers[${i}].transactions[${j}].items=this.value"/><input class="in" type="date" value="${new Date(t.date||Date.now()).toISOString().slice(0,10)}" onchange="W.customers[${i}].transactions[${j}].date=new Date(this.value).getTime()||Date.now()"/><button class="btn sm dg" onclick="W.customers[${i}].transactions.splice(${j},1);rd()">✕</button></div>`).join('')+`<button class="btn sm" style="margin-top:8px" onclick="W.customers[${i}].transactions.push({type:'credit',amount:0,items:'',date:Date.now()});rd()">+ Entry</button>`:'')+`</div>`}).join('')+
+  `<div class="sv"><button class="btn pr" onclick="saveW()">💾 Save changes</button><span class="sp"></span><button class="btn dg" onclick="delShop()">🗑 Delete shop data</button></div><div class="err" id="me"></div>`;
+}
+function ac(){const n=prompt('Customer ka naam?');if(!n)return;W.customers.push({id:'c'+Date.now()+Math.floor(Math.random()*1000),name:n,avatar:n.charAt(0).toUpperCase(),avClass:'av'+(W.customers.length%6),aliases:[n.toLowerCase()],balance:0,phone:'',transactions:[]});rd()}
+function dc(i){if(confirm('"'+W.customers[i].name+'" aur uski saari entries delete karein?')){W.customers.splice(i,1);rd()}}
+async function saveW(){
+  W.customers.forEach(c=>{c.transactions=(c.transactions||[]);c.balance=bal(c);c.avatar=(c.name||'?').charAt(0).toUpperCase()});
+  try{const ts=Date.now();await db.doc('users/'+WID).set({json:JSON.stringify(W),updated:ts});
+    const i=rows.findIndex(x=>x.id===WID);rows[i]=mk(WID,JSON.parse(JSON.stringify(W)),ts);stats();draw();rd();$('me').className='ok';$('me').textContent='✓ Save ho gaya. User ke phone par live update ho jayega.';
+  }catch(e){$('me').className='err';$('me').textContent='Save fail: '+e.message+' (Firestore rules check karein)'}
+}
+async function delShop(){
+  if(!confirm('Poori shop ka data delete karein? Yeh wapas nahi aayega.'))return;
+  try{await db.doc('users/'+WID).delete();rows=rows.filter(x=>x.id!==WID);stats();draw();$('md').classList.remove('show')}catch(e){$('me').className='err';$('me').textContent='Delete fail: '+e.message}
+}
+function csv(){
+  const L=[['Shop','Owner','City','Phone','Customers','Udhaar','Mila','Baaki','Entries']].concat(rows.map(r=>[r.shop,r.owner,r.city,r.phone,r.cust,Math.round(r.credit),Math.round(r.paid),Math.round(r.due),r.tx]));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='bolkhata-shops.csv';a.click();
+}
+</script></body></html>

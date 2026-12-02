@@ -3,123 +3,164 @@
 <title>BolKhata Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
-:root{--p:#E8630A;--pl:#FF8C3A;--g:#22C55E;--r:#EF4444;--bg:#0D1117;--c:#161B22;--e:#1E2530;--t:#F0F4F8;--s:#94A3B8;--b:rgba(255,255,255,.08)}
+:root{--p:#E8630A;--pl:#FF8C3A;--g:#22C55E;--r:#EF4444;--y:#F59E0B;--bg:#0D1117;--c:#161B22;--e:#1E2530;--t:#F0F4F8;--s:#94A3B8;--b:rgba(255,255,255,.08)}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
-button{font:inherit;cursor:pointer;border:0;color:inherit}input{font:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
-.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--p),var(--pl));-webkit-background-clip:text;color:transparent}.tag{font-size:11px;background:var(--e);padding:3px 9px;border-radius:99px;color:var(--s)}
-.sp{flex:1}.btn{background:var(--e);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid var(--b)}.btn.pr{background:linear-gradient(135deg,var(--p),var(--pl));border:0}
-.wrap{max-width:1100px;margin:0 auto;padding:20px}
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.card{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:24px}
-.login .card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}.login input{background:var(--e);border:1px solid var(--b);color:var(--t);padding:12px;border-radius:10px;width:100%}
-.err{color:var(--r);font-size:13px;min-height:16px}.sub{color:var(--s);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
-.stat{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:16px;position:relative;overflow:hidden}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--p)}
-.stat .n{font-size:26px;font-weight:800;margin-top:4px}.stat .l{font-size:12px;color:var(--s);text-transform:uppercase;letter-spacing:.6px}
-.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-h3{font-size:15px;margin-bottom:12px}.bar{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px}.bar i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--pl))}.bar span:first-child{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.tools input{flex:1;min-width:160px;background:var(--e);border:1px solid var(--b);color:var(--t);padding:10px 12px;border-radius:10px}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--b);white-space:nowrap}th{color:var(--s);font-weight:600;cursor:pointer;user-select:none}tr.row:hover{background:var(--e);cursor:pointer}
-.due{color:var(--pl);font-weight:700}.ok{color:var(--g)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modal .card{width:100%;max-width:760px;max-height:85vh;overflow:auto}
-.cr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b);font-size:14px}
-.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.fl label{font-size:11px;color:var(--s)}
-.in{background:var(--e);border:1px solid var(--b);color:var(--t);padding:8px 10px;border-radius:8px;width:100%;font-size:13px}
-.cb{background:var(--e);border-radius:12px;padding:10px;margin:8px 0}.ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ch .in{flex:1;min-width:110px}
-.tx{display:grid;grid-template-columns:90px 90px 1fr 130px 34px;gap:6px;margin-top:6px}@media(max-width:600px){.tx{grid-template-columns:1fr 1fr}}
-.btn.dg{background:rgba(239,68,68,.15);color:#fca5a5}.btn.sm{padding:6px 10px;font-size:12px}.sv{position:sticky;bottom:-24px;background:var(--c);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;color:inherit}input,select{font:inherit}a{color:inherit;text-decoration:none}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--p),var(--pl));-webkit-background-clip:text;color:transparent}
+.app{display:flex;min-height:100vh}.side{width:220px;background:var(--c);border-right:1px solid var(--b);padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side .logo{padding:0 10px 12px;font-size:22px}.nb{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;background:none;color:var(--s);font-weight:600;font-size:14px;text-align:left}
+.nb:hover{background:var(--e);color:var(--t)}.nb.on{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;box-shadow:0 4px 16px rgba(232,99,10,.35)}
+.sp{flex:1}.main{flex:1;padding:22px;min-width:0;max-width:1150px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.hd h2{font-size:22px}.sub{color:var(--s);font-size:13px}
+.btn{background:var(--e);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid var(--b)}.btn:hover{border-color:var(--p)}.btn.pr{background:linear-gradient(135deg,var(--p),var(--pl));border:0}.btn.dg{background:rgba(239,68,68,.15);color:#fca5a5}.btn.sm{padding:6px 10px;font-size:12px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:18px}h3{font-size:15px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;position:relative;overflow:hidden;cursor:pointer;transition:.15s}.stat:hover{transform:translateY(-3px);border-color:var(--p)}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--p)}
+.stat .l{font-size:11px;color:var(--s);text-transform:uppercase;letter-spacing:.5px}.stat .n{font-size:22px;font-weight:800;margin-top:4px}
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}.g3{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.chart{display:flex;gap:5px;align-items:flex-end;height:150px}.col{flex:1;text-align:center}.bb{height:120px;display:flex;gap:2px;align-items:flex-end;justify-content:center}.bb i{display:block;width:45%;background:linear-gradient(var(--pl),var(--p));border-radius:4px 4px 0 0;min-height:2px}.bb i.g{background:linear-gradient(#4ade80,var(--g))}.col small{font-size:10px;color:var(--s)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--s);margin-top:8px}.lg b{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--p);margin-right:5px}.lg b.g{background:var(--g)}
+.ring{width:140px;height:140px;border-radius:50%;margin:6px auto 10px;display:flex;align-items:center;justify-content:center}.ring div{width:104px;height:104px;border-radius:50%;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:800}.ring small{font-size:11px;color:var(--s);font-weight:500}
+.tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tools input,.in{background:var(--e);border:1px solid var(--b);color:var(--t);padding:10px 12px;border-radius:10px;font-size:13px;width:100%}.tools input{flex:1;min-width:170px;width:auto}
+.chip{background:var(--e);padding:9px 13px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--b);color:var(--s)}.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--b);white-space:nowrap}th{color:var(--s);font-weight:600;cursor:pointer}tr.row:hover{background:var(--e);cursor:pointer}
+.due{color:var(--pl);font-weight:700}.ok{color:var(--g);font-weight:600}
+.ar{display:flex;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--b);cursor:pointer;border-radius:10px}.ar:hover{background:var(--e)}.gr{flex:1;min-width:0;display:flex;flex-direction:column}.gr small,.am small{color:var(--s);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.am{text-align:right;font-weight:700;display:flex;flex-direction:column}
+.bd{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px}.bd.cr{background:rgba(232,99,10,.18);color:var(--pl)}.bd.pd{background:rgba(34,197,94,.18);color:var(--g)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.cc{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:center}.cc:hover{border-color:var(--p)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pl));display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.dr{display:flex;gap:12px;align-items:center;background:var(--c);border:1px solid var(--b);border-left:4px solid var(--y);border-radius:14px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}.dr.h{border-left-color:var(--r)}.dr.m{border-left-color:var(--pl)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tl .card{display:flex;flex-direction:column;gap:10px}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.login .card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}.err{color:var(--r);font-size:13px;min-height:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.show{display:flex}.modal .card{width:100%;max-width:760px;max-height:88vh;overflow:auto}
+.cr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.fl label{font-size:11px;color:var(--s)}
+.cb{background:var(--e);border-radius:12px;padding:10px;margin:8px 0}.ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ch .in{flex:1;min-width:110px;padding:8px}
+.tx{display:grid;grid-template-columns:90px 90px 1fr 130px 34px;gap:6px;margin-top:6px}.tx .in{padding:8px}.sv{position:sticky;bottom:-18px;background:var(--c);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){.app{flex-direction:column}.side{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px;z-index:9;overflow-x:auto;border-top:1px solid var(--b);border-right:0}.side .logo,.side .sp,.side .out{display:none}.nb{flex-direction:column;gap:2px;font-size:10px;padding:7px 10px;flex:none}.main{padding:14px 14px 90px}.tx{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div class="login" id="login"><div class="card"><div class="logo" style="font-size:26px">BolKhata Admin</div><div class="sub">Sirf admin account se login karein.</div>
-<button class="btn pr" onclick="gLogin()">Continue with Google</button><input id="em" type="email" placeholder="Admin email"/><input id="pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')eLogin()"/>
+<button class="btn pr" onclick="gLogin()">Continue with Google</button><input class="in" id="em" type="email" placeholder="Admin email"/><input class="in" id="pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')eLogin()"/>
 <button class="btn" onclick="eLogin()">Log in</button><div class="err" id="err"></div></div></div>
-
-<div id="dash" style="display:none">
-<div class="top"><span class="logo">BolKhata</span><span class="tag">ADMIN</span><span class="sp"></span><span class="sub" id="who"></span><button class="btn" onclick="load()">⟳ Refresh</button><button class="btn" onclick="out()">Log out</button></div>
-<div class="wrap">
-<div class="stats" id="stats"></div>
-<div class="grid"><div class="card"><h3>🏪 Sab Dukaan (Shops)</h3>
-<div class="tools"><input id="q" placeholder="Shop, owner ya city search karo…" oninput="draw()"/><button class="btn" onclick="csv()">⬇ CSV</button></div>
-<div class="tw"><table><thead><tr><th onclick="srt('shop')">Shop</th><th onclick="srt('city')">City</th><th onclick="srt('phone')">Phone</th><th onclick="srt('cust')">Cust.</th><th onclick="srt('credit')">Udhaar</th><th onclick="srt('paid')">Mila</th><th onclick="srt('due')">Baaki</th><th onclick="srt('last')">Last entry</th></tr></thead><tbody id="tb"></tbody></table></div></div>
-<div class="card"><h3>🔥 Sabse zyada baaki (Top shops)</h3><div id="top"></div></div></div>
-</div></div>
-
+<div class="app" id="dash" style="display:none"><nav class="side"><div class="logo">BolKhata</div><div id="nav" style="display:contents"></div><div class="sp"></div><button class="nb out" onclick="out()">🚪 Log out</button></nav><div class="main" id="main"></div></div>
 <div class="modal" id="md" onclick="if(event.target===this)this.classList.remove('show')"><div class="card" id="mc"></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// ▼▼ Yahan apna admin email likho (index.html wale ADMIN_EMAILS jaisa hi) ▼▼
 const ADMIN_EMAILS=['bolkhata2026@gmail.com'];
 const FB_CFG={apiKey:'AIzaSyBCURIlv2W35iH5E8-rXNcVh32UMng9Mds',authDomain:'bolkhata-d9d5f.firebaseapp.com',projectId:'bolkhata-d9d5f',appId:'1:176549738511:web:4ffe247a8443cb57940b7a'};
 firebase.initializeApp(FB_CFG);const auth=firebase.auth(),db=firebase.firestore();
-const $=i=>document.getElementById(i),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const $=i=>document.getElementById(i),inr=n=>'₹'+Math.round(n||0).toLocaleString('en-IN'),dt=t=>t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'—';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let rows=[],sk='due',sd=-1;
+const ago=t=>t?Math.floor((Date.now()-t)/864e5):999;
+let rows=[],CU=[],AC=[],V='ov',Q='',F='all',sk='due',sd=-1,ME='';
+const NAV=[['ov','📊','Overview'],['sh','🏪','Shops'],['cu','👥','Customers'],['ac','🧾','Activity'],['du','⚠️','Dues'],['tl','🛠','Tools']];
 const isAdmin=u=>u&&u.email&&ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(u.email.toLowerCase());
 auth.onAuthStateChanged(u=>{
   if(!u){$('login').style.display='flex';$('dash').style.display='none';return}
   if(!isAdmin(u)){$('err').textContent='Access denied: yeh account admin nahi hai ('+u.email+').';auth.signOut();return}
-  $('login').style.display='none';$('dash').style.display='block';$('who').textContent=u.email;load();
+  ME=u.email;$('login').style.display='none';$('dash').style.display='flex';load();
 });
-function out(){ if(window.parent!==window) parent.postMessage('adm-logout',location.origin); else auth.signOut(); }
 async function gLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('err').textContent=e.message}}
 async function eLogin(){try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}catch(e){$('err').textContent='Wrong email ya password.'}}
-async function load(){
-  $('tb').innerHTML='<tr><td colspan="8" class="sub">Loading…</td></tr>';
-  try{
-    const qs=await db.collection('users').get();rows=[];
-    qs.forEach(d=>{const v=d.data();let s;try{s=JSON.parse(v.json)}catch(e){return}if(!s||!s.profile)return;rows.push(mk(d.id,s,v.updated))});
-    stats();draw();
-  }catch(e){$('tb').innerHTML='<tr><td colspan="8" style="color:var(--r);white-space:normal">Data load nahi hua: '+esc(e.message)+'<br>Firestore rules mein admin ka access dena hoga (rule paste karein).</td></tr>'}
-}
+function out(){if(window.parent!==window)parent.postMessage('adm-logout',location.origin);else auth.signOut()}
+function bal(c){return Math.max(0,(c.transactions||[]).reduce((a,x)=>a+(x.type==='credit'?+x.amount||0:-(+x.amount||0)),0))}
 function mk(id,s,upd){
   s.customers=(s.customers||[]).filter(Boolean);const P=s.profile;let credit=0,paid=0,tx=0,last=0;
   s.customers.forEach(c=>(c.transactions||[]).forEach(x=>{tx++;const a=+x.amount||0;x.type==='credit'?credit+=a:paid+=a;if(x.date>last)last=x.date}));
   return{id,store:s,shop:P.shop||'—',owner:P.owner||'',city:P.city||'',phone:P.phone||'',cust:s.customers.length,credit,paid,due:s.customers.reduce((a,c)=>a+bal(c),0),tx,last:last||upd||0,upd:upd||0};
 }
-function bal(c){return Math.max(0,(c.transactions||[]).reduce((a,x)=>a+(x.type==='credit'?+x.amount||0:-(+x.amount||0)),0))}
-function stats(){
-  const S=(l,n)=>`<div class="stat"><div class="l">${l}</div><div class="n">${n}</div></div>`;
-  const sm=k=>rows.reduce((a,r)=>a+r[k],0),wk=rows.filter(r=>Date.now()-r.last<7*864e5).length;
-  $('stats').innerHTML=S('Total Shops',rows.length)+S('Total Customers',sm('cust'))+S('Total Udhaar diya',inr(sm('credit')))+S('Wapas mila',inr(sm('paid')))+S('Total Baaki',inr(sm('due')))+S('Entries',sm('tx'))+S('Active (7 din)',wk);
-  const t=[...rows].sort((a,b)=>b.due-a.due).slice(0,6),m=Math.max(1,...t.map(r=>r.due));
-  $('top').innerHTML=t.map(r=>`<div class="bar"><span>${esc(r.shop)}</span><i style="width:${Math.max(4,r.due/m*100)}px;max-width:100px"></i><span class="due">${inr(r.due)}</span></div>`).join('')||'<div class="sub">Koi data nahi</div>';
+function flat(){CU=[];AC=[];rows.forEach(r=>r.store.customers.forEach(c=>{const t=c.transactions||[];
+  CU.push({r,c,b:bal(c),lp:Math.max(0,...t.filter(x=>x.type!=='credit').map(x=>x.date||0)),lt:Math.max(0,...t.map(x=>x.date||0))});t.forEach(x=>AC.push({r,c,x}))}));AC.sort((a,b)=>(b.x.date||0)-(a.x.date||0))}
+async function load(){
+  $('main').innerHTML='<div class="sub">Data load ho raha hai…</div>';
+  try{const qs=await db.collection('users').get();rows=[];
+    qs.forEach(d=>{const v=d.data();let s;try{s=JSON.parse(v.json)}catch(e){return}if(s&&s.profile)rows.push(mk(d.id,s,v.updated))});flat();R();
+  }catch(e){$('main').innerHTML='<div class="card" style="color:var(--r)">Data load nahi hua: '+esc(e.message)+'<br><span class="sub">Firestore rules mein admin ka access dena hoga.</span></div>'}
 }
-function srt(k){sd=sk===k?-sd:-1;sk=k;draw()}
-const dt=t=>t?new Date(t).toLocaleDateString('en-IN'):'—';
-function draw(){
-  const q=$('q').value.toLowerCase(),l=rows.filter(r=>(r.shop+r.owner+r.city+r.phone).toLowerCase().includes(q));
+function go(v){V=v;Q='';F='all';R();scrollTo(0,0)}
+function R(){
+  $('nav').innerHTML=NAV.map(n=>`<button class="nb ${V===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+  const T={ov:['Overview','Poore BolKhata ka haal'],sh:['Shops',rows.length+' dukaan'],cu:['Customers',CU.length+' customers'],ac:['Activity','Sabhi shops ki latest entries'],du:['Baaki / Dues','Kis par kitna baaki hai'],tl:['Tools','Export aur settings']}[V];
+  $('main').innerHTML=`<div class="hd"><div><h2>${T[0]}</h2><div class="sub">${T[1]}</div></div><span style="flex:1"></span><button class="btn" onclick="load()">⟳ Refresh</button></div>`+({ov:vOv,sh:vSh,cu:vCu,ac:vAc,du:vDu,tl:vTl}[V])();
+  if($('q'))$('q').value=Q;({sh:fSh,cu:fCu,ac:fAc,du:fDu}[V]||(()=>{}))();
+}
+const chips=a=>a.map(([k,l])=>`<button class="chip ${F===k?'on':''}" onclick="F='${k}';R()">${l}</button>`).join('');
+const srch=`<input id="q" placeholder="🔍 Search…" oninput="Q=this.value;({sh:fSh,cu:fCu,ac:fAc,du:fDu})[V]()"/>`;
+const mt=(s,q)=>(s||'').toLowerCase().includes(q.toLowerCase());
+const aRow=z=>`<div class="ar" onclick="det('${z.r.id}')"><span class="bd ${z.x.type==='credit'?'cr':'pd'}">${z.x.type==='credit'?'Udhaar':'Payment'}</span><div class="gr"><b>${esc(z.c.name)}</b><small>${esc(z.r.shop)}${z.x.items?' · '+esc(z.x.items):''}</small></div><div class="am">${inr(z.x.amount)}<small>${dt(z.x.date)}</small></div></div>`;
+// ── Overview
+function vOv(){
+  const sm=k=>rows.reduce((a,r)=>a+r[k],0),wk=rows.filter(r=>ago(r.last)<7).length,cr=sm('credit'),pd=sm('paid'),rec=cr?Math.min(100,Math.round(pd/cr*100)):0,dn=CU.filter(x=>x.b>0).length;
+  const C=(l,n,v,i)=>`<div class="stat" onclick="go('${v}')"><div class="l">${i} ${l}</div><div class="n">${n}</div></div>`;
+  const d0=new Date().setHours(0,0,0,0),D=[];
+  for(let i=13;i>=0;i--){const a=d0-i*864e5,b=a+864e5;let c=0,p=0;AC.forEach(z=>{const d=z.x.date||0;if(d>=a&&d<b){z.x.type==='credit'?c+=+z.x.amount||0:p+=+z.x.amount||0}});D.push({a,c,p})}
+  const mx=Math.max(1,...D.map(d=>Math.max(d.c,d.p))),top=[...rows].sort((a,b)=>b.due-a.due).slice(0,5),tm=Math.max(1,...top.map(r=>r.due));
+  return `<div class="stats">${C('Shops',rows.length,'sh','🏪')}${C('Customers',CU.length,'cu','👥')}${C('Udhaar diya',inr(cr),'ac','📤')}${C('Wapas mila',inr(pd),'ac','📥')}${C('Total baaki',inr(sm('due')),'du','⚠️')}${C('Entries',AC.length,'ac','🧾')}${C('Active 7 din',wk,'sh','🔥')}</div>
+  <div class="g2"><div class="card"><h3>📈 Pichhle 14 din</h3><div class="chart">${D.map(d=>`<div class="col" title="${dt(d.a)} · Udhaar ${inr(d.c)} · Mila ${inr(d.p)}"><div class="bb"><i style="height:${d.c/mx*100}%"></i><i class="g" style="height:${d.p/mx*100}%"></i></div><small>${new Date(d.a).getDate()}</small></div>`).join('')}</div><div class="lg"><span><b></b>Udhaar</span><span><b class="g"></b>Payment mila</span></div></div>
+  <div class="card" style="text-align:center"><h3>♻️ Recovery</h3><div class="ring" style="background:conic-gradient(var(--g) ${rec}%,var(--e) 0)"><div>${rec}%<small>wapas mila</small></div></div><div class="sub">${dn} customers par baaki hai</div><button class="btn sm" style="margin-top:10px" onclick="go('du')">Dues dekho →</button></div></div>
+  <div class="g3"><div class="card"><h3>🏆 Sabse zyada baaki (shops)</h3>${top.map(r=>`<div class="ar" onclick="det('${r.id}')"><div class="gr"><b>${esc(r.shop)}</b><small>${esc(r.city)}</small></div><div style="width:80px;height:8px;background:var(--e);border-radius:9px"><div style="width:${r.due/tm*100}%;height:100%;background:var(--p);border-radius:9px"></div></div><b class="due">${inr(r.due)}</b></div>`).join('')||'<div class="sub">Koi data nahi</div>'}</div>
+  <div class="card"><h3>🧾 Latest entries <button class="btn sm" style="float:right" onclick="go('ac')">Sab →</button></h3>${AC.slice(0,6).map(aRow).join('')||'<div class="sub">Koi entry nahi</div>'}</div></div>`;
+}
+// ── Shops
+function srt(k){sd=sk===k?-sd:-1;sk=k;fSh()}
+function vSh(){return `<div class="tools">${srch}${chips([['all','Sab'],['due','Baaki wali'],['idle','30 din inactive']])}<button class="btn" onclick="csvSh()">⬇ CSV</button></div><div class="card tw" id="lst"></div>`}
+function fSh(){
+  const l=rows.filter(r=>(F==='all'||(F==='due'&&r.due>0)||(F==='idle'&&ago(r.last)>30))&&(mt(r.shop+r.owner+r.city+r.phone,Q)));
   l.sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*-sd);
-  $('tb').innerHTML=l.map(r=>`<tr class="row" onclick="det('${r.id}')"><td><b>${esc(r.shop)}</b><div class="sub">${esc(r.owner)}</div></td><td>${esc(r.city)}</td><td>${esc(r.phone)}</td><td>${r.cust}</td><td>${inr(r.credit)}</td><td class="ok">${inr(r.paid)}</td><td class="${r.due?'due':'ok'}">${inr(r.due)}</td><td class="sub">${dt(r.last)}</td></tr>`).join('')||'<tr><td colspan="8" class="sub">Koi shop nahi mili</td></tr>';
+  const H=(k,t)=>`<th onclick="srt('${k}')">${t}${sk===k?(sd<0?' ↓':' ↑'):''}</th>`;
+  $('lst').innerHTML=`<table><thead><tr>${H('shop','Shop')}${H('city','City')}${H('cust','Cust.')}${H('credit','Udhaar')}${H('paid','Mila')}${H('due','Baaki')}${H('last','Last entry')}<th>Action</th></tr></thead><tbody>`+l.map(r=>`<tr class="row" onclick="det('${r.id}')"><td><b>${esc(r.shop)}</b><div class="sub">${esc(r.owner)} · ${esc(r.phone)}</div></td><td>${esc(r.city)}</td><td>${r.cust}</td><td>${inr(r.credit)}</td><td class="ok">${inr(r.paid)}</td><td class="${r.due?'due':'ok'}">${inr(r.due)}</td><td class="sub">${dt(r.last)}</td><td onclick="event.stopPropagation()"><button class="btn sm pr" onclick="det('${r.id}')">✏️ Edit</button> ${r.phone?`<a class="btn sm" href="tel:${esc(r.phone)}">📞</a>`:''}</td></tr>`).join('')+'</tbody></table>'+(l.length?'':'<div class="sub" style="padding:14px">Koi shop nahi mili</div>');
 }
-// ── ADMIN EDIT ──
+// ── Customers
+function vCu(){return `<div class="tools">${srch}${chips([['all','Sab'],['due','Baaki wale'],['clear','Clear']])}<button class="btn" onclick="csvCu()">⬇ CSV</button></div><div class="cg" id="lst"></div>`}
+function fCu(){
+  const l=CU.filter(x=>(F==='all'||(F==='due'&&x.b>0)||(F==='clear'&&!x.b))&&mt(x.c.name+x.r.shop+(x.c.phone||''),Q)).sort((a,b)=>b.b-a.b).slice(0,200);
+  $('lst').innerHTML=l.map(x=>`<div class="cc" onclick="det('${x.r.id}')"><div class="av">${esc((x.c.name||'?').charAt(0).toUpperCase())}</div><div class="gr"><b>${esc(x.c.name)}</b><small>${esc(x.r.shop)}${x.c.phone?' · '+esc(x.c.phone):''}</small><small>Last: ${dt(x.lt)}</small></div><b class="${x.b?'due':'ok'}">${x.b?inr(x.b):'Clear'}</b></div>`).join('')||'<div class="sub">Koi customer nahi mila</div>';
+}
+// ── Activity
+function vAc(){return `<div class="tools">${srch}${chips([['all','Sab'],['credit','Udhaar'],['payment','Payment']])}</div><div class="card" id="lst"></div>`}
+function fAc(){$('lst').innerHTML=AC.filter(z=>(F==='all'||(F==='credit')===(z.x.type==='credit'))&&mt(z.c.name+z.r.shop+(z.x.items||''),Q)).slice(0,150).map(aRow).join('')||'<div class="sub">Koi entry nahi</div>'}
+// ── Dues
+function vDu(){const t=CU.reduce((a,x)=>a+x.b,0);return `<div class="stats"><div class="stat"><div class="l">Total baaki</div><div class="n due">${inr(t)}</div></div><div class="stat"><div class="l">Customers</div><div class="n">${CU.filter(x=>x.b>0).length}</div></div><div class="stat"><div class="l">30+ din purana</div><div class="n" style="color:var(--r)">${CU.filter(x=>x.b>0&&ago(x.lp||x.lt)>30).length}</div></div></div><div class="tools">${srch}${chips([['all','Sab'],['old','30+ din'],['mid','14-30 din']])}</div><div id="lst"></div>`}
+function fDu(){
+  const l=CU.filter(x=>x.b>0&&mt(x.c.name+x.r.shop,Q)&&(F==='all'||(F==='old'&&ago(x.lp||x.lt)>30)||(F==='mid'&&ago(x.lp||x.lt)>=14&&ago(x.lp||x.lt)<=30))).sort((a,b)=>b.b-a.b).slice(0,150);
+  $('lst').innerHTML=l.map(x=>{const d=ago(x.lp||x.lt),ph=String(x.c.phone||'').replace(/\D/g,'').slice(-10),msg=encodeURIComponent(`Namaste ${x.c.name} ji, ${x.r.shop} mein aapka ${inr(x.b)} baaki hai. Kripya jald de dein. Dhanyavaad.`);
+    return `<div class="dr ${d>30?'h':d>14?'m':''}"><div class="av">${esc((x.c.name||'?').charAt(0).toUpperCase())}</div><div class="gr" style="min-width:140px"><b>${esc(x.c.name)}</b><small>${esc(x.r.shop)} · ${d>=999?'koi payment nahi':d+' din se payment nahi'}</small></div><b class="due" style="font-size:17px">${inr(x.b)}</b>${ph?`<a class="btn sm pr" target="_blank" href="https://wa.me/91${ph}?text=${msg}">💬 WhatsApp</a><a class="btn sm" href="tel:${ph}">📞</a>`:''}<button class="btn sm" onclick="det('${x.r.id}')">Dekho</button></div>`}).join('')||'<div class="card sub">Koi baaki nahi 🎉</div>';
+}
+// ── Tools
+function vTl(){const B=(i,t,d,f,c)=>`<div class="card"><div style="font-size:26px">${i}</div><b>${t}</b><div class="sub">${d}</div><button class="btn ${c||''}" onclick="${f}">${t}</button></div>`;
+  return `<div class="tl">${B('🏪','Shops CSV','Sab shops ka summary','csvSh()')}${B('👥','Customers CSV','Sab customers aur balance','csvCu()')}${B('🧾','Entries CSV','Har udhaar/payment entry','csvAc()')}${B('💾','Full backup (JSON)','Poora data ek file mein','jsonBk()','pr')}${B('⟳','Refresh data','Latest data dobara load karo','load()')}</div>
+  <div class="card" style="margin-top:14px"><h3>ℹ️ Admin info</h3><div class="cr"><span>Logged in</span><b>${esc(ME)}</b></div><div class="cr"><span>Shops / Customers / Entries</span><b>${rows.length} / ${CU.length} / ${AC.length}</b></div><div class="cr"><span>Project</span><b>bolkhata-d9d5f</b></div></div>`}
+function dl(n,s,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t||'text/csv'}));a.download=n;a.click()}
+const cv=L=>L.map(x=>x.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+const csvSh=()=>dl('shops.csv',cv([['Shop','Owner','City','Phone','Customers','Udhaar','Mila','Baaki','Entries','Last']].concat(rows.map(r=>[r.shop,r.owner,r.city,r.phone,r.cust,r.credit,r.paid,r.due,r.tx,dt(r.last)]))));
+const csvCu=()=>dl('customers.csv',cv([['Customer','Phone','Shop','Baaki','Last entry']].concat(CU.map(x=>[x.c.name,x.c.phone,x.r.shop,x.b,dt(x.lt)]))));
+const csvAc=()=>dl('entries.csv',cv([['Date','Shop','Customer','Type','Amount','Items']].concat(AC.map(z=>[dt(z.x.date),z.r.shop,z.c.name,z.x.type,z.x.amount,z.x.items]))));
+const jsonBk=()=>dl('bolkhata-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(rows.map(r=>({uid:r.id,...r.store})),null,1),'application/json');
+// ── Shop editor
 let W=null,WID=null,OP={};
 function det(id){const r=rows.find(x=>x.id===id);if(!r)return;WID=id;W=JSON.parse(JSON.stringify(r.store));OP={};rd();$('md').classList.add('show')}
 function rd(){
-  const P=W.profile,r=rows.find(x=>x.id===WID),F=(k,l)=>`<div><label>${l}</label><input class="in" value="${esc(P[k])}" oninput="W.profile.${k}=this.value"/></div>`;
+  const P=W.profile,r=rows.find(x=>x.id===WID),F_=(k,l)=>`<div><label>${l}</label><input class="in" value="${esc(P[k])}" oninput="W.profile.${k}=this.value"/></div>`;
   $('mc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3>🏪 ${esc(P.shop)}</h3><button class="btn sm" onclick="$('md').classList.remove('show')">✕</button></div>
-  <div class="sub" style="word-break:break-all">User ID: ${WID} · Last update: ${dt(r.upd)} · Entries: ${r.tx}</div>
-  <div class="fl">${F('shop','Shop name')}${F('owner','Owner')}${F('city','City')}${F('phone','Phone')}</div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b>👥 Customers (${W.customers.length})</b><button class="btn sm" onclick="ac()">+ Customer</button></div>`+
-  W.customers.map((c,i)=>{c.transactions=c.transactions||[];const o=OP[i];return `<div class="cb"><div class="ch"><input class="in" value="${esc(c.name)}" oninput="W.customers[${i}].name=this.value" placeholder="Name"/><input class="in" value="${esc(c.phone||'')}" oninput="W.customers[${i}].phone=this.value" placeholder="Phone"/><b class="${bal(c)?'due':'ok'}">${inr(bal(c))}</b><button class="btn sm" onclick="OP[${i}]=!OP[${i}];rd()">${o?'▲':'▼'} ${c.transactions.length} entries</button><button class="btn sm dg" onclick="dc(${i})">🗑</button></div>`+
+  <div class="sub" style="word-break:break-all">User ID: ${WID} · Last update: ${dt(r.upd)} · Entries: ${r.tx} · Baaki: ${inr(r.due)}</div>
+  <div class="fl">${F_('shop','Shop name')}${F_('owner','Owner')}${F_('city','City')}${F_('phone','Phone')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b>👥 Customers (${W.customers.length})</b><button class="btn sm" onclick="addC()">+ Customer</button></div>`+
+  W.customers.map((c,i)=>{c.transactions=c.transactions||[];const o=OP[i];return `<div class="cb"><div class="ch"><input class="in" value="${esc(c.name)}" oninput="W.customers[${i}].name=this.value" placeholder="Name"/><input class="in" value="${esc(c.phone||'')}" oninput="W.customers[${i}].phone=this.value" placeholder="Phone"/><b class="${bal(c)?'due':'ok'}">${inr(bal(c))}</b><button class="btn sm" onclick="OP[${i}]=!OP[${i}];rd()">${o?'▲':'▼'} ${c.transactions.length} entries</button><button class="btn sm dg" onclick="delC(${i})">🗑</button></div>`+
   (o?c.transactions.map((t,j)=>`<div class="tx"><select class="in" onchange="W.customers[${i}].transactions[${j}].type=this.value;rd()"><option value="credit"${t.type==='credit'?' selected':''}>Udhaar</option><option value="payment"${t.type!=='credit'?' selected':''}>Payment</option></select><input class="in" type="number" value="${+t.amount||0}" oninput="W.customers[${i}].transactions[${j}].amount=+this.value||0"/><input class="in" value="${esc(t.items||'')}" placeholder="Items / note" oninput="W.customers[${i}].transactions[${j}].items=this.value"/><input class="in" type="date" value="${new Date(t.date||Date.now()).toISOString().slice(0,10)}" onchange="W.customers[${i}].transactions[${j}].date=new Date(this.value).getTime()||Date.now()"/><button class="btn sm dg" onclick="W.customers[${i}].transactions.splice(${j},1);rd()">✕</button></div>`).join('')+`<button class="btn sm" style="margin-top:8px" onclick="W.customers[${i}].transactions.push({type:'credit',amount:0,items:'',date:Date.now()});rd()">+ Entry</button>`:'')+`</div>`}).join('')+
-  `<div class="sv"><button class="btn pr" onclick="saveW()">💾 Save changes</button><span class="sp"></span><button class="btn dg" onclick="delShop()">🗑 Delete shop data</button></div><div class="err" id="me"></div>`;
+  `<div class="sv"><button class="btn pr" onclick="saveW()">💾 Save changes</button><span style="flex:1"></span><button class="btn dg" onclick="delShop()">🗑 Delete shop data</button></div><div class="err" id="me"></div>`;
 }
-function ac(){const n=prompt('Customer ka naam?');if(!n)return;W.customers.push({id:'c'+Date.now()+Math.floor(Math.random()*1000),name:n,avatar:n.charAt(0).toUpperCase(),avClass:'av'+(W.customers.length%6),aliases:[n.toLowerCase()],balance:0,phone:'',transactions:[]});rd()}
-function dc(i){if(confirm('"'+W.customers[i].name+'" aur uski saari entries delete karein?')){W.customers.splice(i,1);rd()}}
+function addC(){const n=prompt('Customer ka naam?');if(!n)return;W.customers.push({id:'c'+Date.now()+Math.floor(Math.random()*1000),name:n,avatar:n.charAt(0).toUpperCase(),avClass:'av'+(W.customers.length%6),aliases:[n.toLowerCase()],balance:0,phone:'',transactions:[]});rd()}
+function delC(i){if(confirm('"'+W.customers[i].name+'" aur uski saari entries delete karein?')){W.customers.splice(i,1);rd()}}
 async function saveW(){
-  W.customers.forEach(c=>{c.transactions=(c.transactions||[]);c.balance=bal(c);c.avatar=(c.name||'?').charAt(0).toUpperCase()});
+  W.customers.forEach(c=>{c.transactions=c.transactions||[];c.balance=bal(c);c.avatar=(c.name||'?').charAt(0).toUpperCase()});
   try{const ts=Date.now();await db.doc('users/'+WID).set({json:JSON.stringify(W),updated:ts});
-    const i=rows.findIndex(x=>x.id===WID);rows[i]=mk(WID,JSON.parse(JSON.stringify(W)),ts);stats();draw();rd();$('me').className='ok';$('me').textContent='✓ Save ho gaya. User ke phone par live update ho jayega.';
-  }catch(e){$('me').className='err';$('me').textContent='Save fail: '+e.message+' (Firestore rules check karein)'}
+    const i=rows.findIndex(x=>x.id===WID);rows[i]=mk(WID,JSON.parse(JSON.stringify(W)),ts);flat();R();rd();$('me').className='ok';$('me').textContent='✓ Save ho gaya. User ke phone par live update ho jayega.';
+  }catch(e){$('me').className='err';$('me').textContent='Save fail: '+e.message}
 }
 async function delShop(){
   if(!confirm('Poori shop ka data delete karein? Yeh wapas nahi aayega.'))return;
-  try{await db.doc('users/'+WID).delete();rows=rows.filter(x=>x.id!==WID);stats();draw();$('md').classList.remove('show')}catch(e){$('me').className='err';$('me').textContent='Delete fail: '+e.message}
-}
-function csv(){
-  const L=[['Shop','Owner','City','Phone','Customers','Udhaar','Mila','Baaki','Entries']].concat(rows.map(r=>[r.shop,r.owner,r.city,r.phone,r.cust,Math.round(r.credit),Math.round(r.paid),Math.round(r.due),r.tx]));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='bolkhata-shops.csv';a.click();
+  try{await db.doc('users/'+WID).delete();rows=rows.filter(x=>x.id!==WID);flat();R();$('md').classList.remove('show')}catch(e){$('me').className='err';$('me').textContent='Delete fail: '+e.message}
 }
 </script></body></html>

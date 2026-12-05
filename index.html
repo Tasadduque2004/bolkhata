@@ -1586,10 +1586,10 @@ let LASTRAW='';
 const nrm=w=>nw(String(w).toLowerCase()).replace(/[.,;:!?।"'“”‘’()\[\]{}]+/g,'');
 const mkSet=s=>new Set(s.split(/\s+/).filter(Boolean).map(nrm));
 const ADD_W=mkSet('add ad new naya nayi naye nai jodo jodna jod jodiye jodein jode banao banana bana banado banaiye create register save kholo khol shuru '+
- 'ऐड एड अड ऍड न्यू नया नई नये जोड़ो जोड़ जोड़ना जोड़िए जोड़ें जोडो जोड बनाओ बनाना बना बनादो खोलो खोल शुरू शुरु रजिस्टर क्रिएट '+
+ 'ऐड एड अड ऍड न्यू नया नई नये नए नवा नवीन naye nayee nayaa जोड़ो जोड़ जोड़ना जोड़िए जोड़ें जोडो जोड बनाओ बनाना बना बनादो खोलो खोल शुरू शुरु रजिस्टर क्रिएट '+
  'కొత్త జోడించు చేర్చు புதிய சேர் சேர்க்க ಹೊಸ ಸೇರಿಸು ಸೇರಿಸಿ नवीन नवा जोडा নতুন যোগ યોગ નવો નવું નવા ઉમેરો ઉમેર');
 const CUST_W=mkSet('customer customers cust grahak grahaak graahak gahak ग्राहक कस्टमर कस्टमार कस्टमर्स గ్రాహకుడు కస్టమర్ வாடிக்கையாளர் ಗ್ರಾಹಕ ಗ್ರಾಹಕರು গ্রাহক ગ્રાહક');
-const FILL_W=mkSet('ko ka ke ki ne se me mein mai hai ho hain hu hoon wala wali wale ek ye yeh is ise usko to toh bhi aur and the a an for of on in at please plz pls karo kro kar kardo karna krna karen kare karein kariye kijiye do de dena dijiye dijie naam nam name named called khata account mera meri mere '+
+const FILL_W=mkSet('as mujhe mujhko mujh mera meri mere hume humein chahiye chahta chahti chahta_hu मुझे मुझको मुझ हमें चाहिए चाहता चाहती ko ka ke ki ne se me mein mai hai ho hain hu hoon wala wali wale ek ye yeh is ise usko to toh bhi aur and the a an for of on in at please plz pls karo kro kar kardo karna krna karen kare karein kariye kijiye do de dena dijiye dijie naam nam name named called khata account mera meri mere '+
  'को का के की ने से में मे मैं है हैं हो हूँ वाला वाली वाले एक ये यह इस इसे उसको तो भी और करो कर करना करें करिए कीजिए दो दे दीजिए दीजिये नाम खाता पर मेरा मेरी मेरे '+
  'ను ని కి యొక్క ஐ க்கு ಅನ್ನು ला ना ची কে র ને નું');
 const MONEY_W=mkSet('likho likhna likh likhdo udhaar udhar credit debit paid pay payment diye diya liya jama rupaye rupay rupee rupees rupiya rupia rs inr लिखो लिख लिखना उधार उधर रुपये रुपए रुपया रूपये रुपैया दिए दिये दिया लिया जमा');
@@ -1605,7 +1605,7 @@ function guessName(raw){
     const comma=/[,;।]$/.test(tk0);
     const tk=tk0.replace(/[,;.।!?"“”()]+/g,'');
     if(!tk){ if(started) break; continue; }
-    const k=nrm(tk), skip=/^[\d.]+$/.test(k)||NAME_STOP.has(k);
+    const k=nrm(tk), skip=/^[\d.]+$/.test(k)||NAME_STOP.has(k)||custLike(k);
     if(!started){ if(skip) continue; started=true; out.push(tk); if(comma) break; continue; }
     if(skip) break;
     out.push(tk); if(comma||out.length>=3) break;
@@ -1621,18 +1621,26 @@ function makeCustomer(name,phone){
   return {id:'c'+Date.now()+Math.floor(Math.random()*1000),name,avatar:name.charAt(0).toUpperCase(),avClass:cols[customers.length%6],aliases:[...new Set([first,name.toLowerCase()])],balance:0,phone:phone||'',transactions:[]};
 }
 
+// "customer" ke alag-alag galat sunne wale roop (कस्टमर / कस्टमार / कस्तमर / costumer / customers) – sab pakdo
+const custLike=k=>{ const q=translit(String(k).toLowerCase()).replace(/[aeiouh]/g,'').replace(/c/g,'k').replace(/(.)\1+/g,'$1'); return /^kstm(?:r|rs)?$/.test(q); };
+const ADD_GUARD=/\b(?:likho|likhna|udhaar|udhar|diye|diya|jama|baaki|baki|kitna|kitne|hisaab|yaad|remind|payment|paid|sabka|rupaye|rupay|rupee|credit|list|dikha|dikhao|batao|show|dues|all|sab)\b/;
 function matchAddCustomer(raw,cmd){
   let r=String(raw).trim(), phone='';
   const pm=r.match(PHONE_RE);
   if(pm){ phone=pm[1]+pm[2]; r=r.replace(pm[0],' '); }
   const toks=r.split(/\s+/).map(nrm).filter(Boolean);
-  const addI=toks.some(k=>ADD_W.has(k)), custW=toks.some(k=>CUST_W.has(k));
+  const addI=toks.some(k=>ADD_W.has(k)), custW=toks.some(k=>CUST_W.has(k)||custLike(k));
   if(!addI&&!custW) return false;
-  const c2=String(cmd).replace(PHONE_RE,' ');
-  // udhaar / payment / balance / list wali commands ko in handlers par chhodo
-  if(/likho|likhna|udhaar|udhar|diye|diya|jama|baaki|baki|kitna|hisaab|yaad|remind|payment|paid|sabka|rupaye|rupay|rupee|credit|list|dikha|batao|show|dues|\ball\b|\bsab/.test(c2)) return false;
+  // pehle naam nikalo, phir bacha hua hissa check karo – taaki Jamal/Sabir/Sadiya jaise naam keyword na samjhe jaayein
+  const gn=guessName(r);
+  const nameSet=new Set(gn.split(/\s+/).filter(Boolean).map(w=>nrm(w)));
+  const restRaw=r.split(/\s+/).filter(tk=>!nameSet.has(nrm(tk.replace(/[,;.।!?"“”()]+/g,'')))).join(' ');
+  const c2=normCmd(restRaw);
   if(extractAmount(c2)) return false;
-  let name=fmtName(guessName(r));
+  const strong=addI&&custW; // "naya customer ..." = pakka naya customer jodna hai
+  if(strong ? /\b(?:list|dikha|dikhao|batao|show|dues|all|sab|sabka|kitne|kitna|hisaab|baaki)\b/.test(c2) : ADD_GUARD.test(c2)) return false;
+  if(!strong && !addI) return false; // sirf "customer" bolne se add nahi hoga
+  let name=fmtName(gn);
   if(!name){
     speak('Customer ka naam boliye.'); showToast('❓ Naam nahi mila. Naam type karke add karo.','error'); openAdd(); return true;
   }
@@ -1778,6 +1786,7 @@ function matchToday(cmd){
   return true;
 }
 
+function noCust(){ speak('Kaunsa customer? Naam clearly boliye.'); showToast('❓ '+LANG[currentLang].noCustomer+(LASTRAW?' · '+vmsg('Suna','Heard')+': “'+LASTRAW+'”':''),'error'); }
 // ── CREDIT MATCH ──────────────────────────────────────────────
 function matchCredit(cmd) {
   if(entryType(cmd)!=='credit') return false;
@@ -1795,7 +1804,7 @@ function matchCredit(cmd) {
       setStatus('pending',LANG[currentLang].statusPending);
       return true;
     }
-    speak('Kaunsa customer? Naam clearly boliye.'); showToast('❓ '+LANG[currentLang].noCustomer,'error'); return true;
+    noCust(); return true;
   }
   if(!amount){ speak('Kitne rupaye? Amount batao.'); showToast('❓ Amount nahi mila','error'); return true; }
   const items = extractItems(cmd);
@@ -1808,7 +1817,7 @@ function matchPayment(cmd) {
   if(entryType(cmd)!=='payment') return false;
 
   const customer = findCustomer(cmd);
-  if(!customer){ speak('Kaunsa customer? Naam clearly boliye.'); showToast('❓ '+LANG[currentLang].noCustomer,'error'); return true; }
+  if(!customer){ noCust(); return true; }
   const amount = extractAmount(cmd);
   if(!amount){ speak('Kitne rupaye diye? Amount batao.'); showToast('❓ Amount nahi mila','error'); return true; }
 
@@ -1824,7 +1833,7 @@ function matchBalance(cmd) {
   if(cmd.includes('sabka')||cmd.includes('sab ka')||cmd.includes('all')) return false;
 
   const customer = findCustomer(cmd);
-  if(!customer){ speak('Kaunsa customer? Naam clearly boliye.'); showToast('❓ '+LANG[currentLang].noCustomer,'error'); return true; }
+  if(!customer){ noCust(); return true; }
 
   const bal = customer.balance;
   const lastPay = getLastPaymentDays(customer);
@@ -1871,7 +1880,7 @@ function matchReminder(cmd) {
   if(!kw.some(k=>cmd.includes(k))) return false;
 
   const customer = findCustomer(cmd);
-  if(!customer){ speak('Kaunsa customer? Naam clearly boliye.'); showToast('❓ '+LANG[currentLang].noCustomer,'error'); return true; }
+  if(!customer){ noCust(); return true; }
 
   if(customer.balance===0){
     speak(`${customer.name} ka koi baaki nahi. Reminder ki zaroorat nahi.`);
